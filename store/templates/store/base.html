@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Store</title>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #ccc;">
+    
+    <div>
+        <h2>My Store</h2>
+    </div>
+
+    <div>
+        <a href="{% url 'home' %}">Home</a> |
+
+        <a href="/cart/">
+            Cart ({{ request.session.cart|length|default:0 }})
+        </a>
+
+        {% if user.is_authenticated %}
+            | <a href="/logout/">Logout</a>
+        {% else %}
+            | <a href="/login/">Login</a>
+        {% endif %}
+    </div>
+</div>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
