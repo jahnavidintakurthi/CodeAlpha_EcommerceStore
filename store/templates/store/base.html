@@ -3,33 +3,46 @@
 <head>
     <title>Store</title>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
 <div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #ccc;">
-    
-    <div>
-        <h2>My Store</h2>
-    </div>
+
+    <h2>My Store</h2>
 
     <div>
-        <a href="{% url 'home' %}">Home</a> |
 
-        <a href="/cart/">
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        |
+
+        <a href="{% url 'cart' %}">
             Cart ({{ request.session.cart|length|default:0 }})
         </a>
 
         {% if user.is_authenticated %}
-            | <a href="/logout/">Logout</a>
+
+            | <a href="{% url 'logout' %}">
+                Logout
+              </a>
+
         {% else %}
-            | <a href="/login/">Login</a>
+
+            | <a href="{% url 'login' %}">
+                Login
+              </a>
+
         {% endif %}
+
     </div>
 </div>
 
 <hr>
 
-{% block content %}{% endblock %}
+{% block content %}
+{% endblock %}
 
 </body>
 </html>

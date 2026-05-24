@@ -5,9 +5,11 @@
 <h1>Products</h1>
 
 {% for product in products %}
+
     <div style="border:1px solid black; padding:10px; margin:10px;">
-        
+
         <h2>{{ product.name }}</h2>
+
         <p>{{ product.price }}</p>
 
         <a href="{% url 'product_detail' product.id %}">
@@ -17,6 +19,7 @@
         <br><br>
 
         <a href="{% url 'add_to_cart' product.id %}"
+
            style="
               background:green;
               color:white;
@@ -25,10 +28,13 @@
               border-radius:5px;
               display:inline-block;
            ">
+
            Add to Cart
+
         </a>
 
     </div>
+
 {% endfor %}
 
 {% endblock %}

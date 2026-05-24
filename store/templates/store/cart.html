@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<h1>Cart Page</h1>
+
+{% for key, value in cart.items %}
+    <p>Product ID: {{ key }}</p>
+    <p>Quantity: {{ value }}</p>
+    <hr>
+{% empty %}
+    <p>Cart is empty</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,44 +1,53 @@
-from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import render, redirect
 from .models import Product
 
+
+# HOME PAGE
 def home(request):
+
     products = Product.objects.all()
-    return render(request, 'store/home.html', {'products': products})
 
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    return render(request, 'store/product_detail.html', {'product': product})
+    return render(
+        request,
+        'store/home.html',
+        {'products': products}
+    )
 
-def add_to_cart(request, pk):
+
+# PRODUCT DETAILS PAGE
+def product_detail(request, id):
+
+    product = Product.objects.get(id=id)
+
+    return render(
+        request,
+        'store/product_detail.html',
+        {'product': product}
+    )
+
+
+# CART PAGE
+def cart(request):
+
     cart = request.session.get('cart', {})
 
-    if str(pk) in cart:
-        cart[str(pk)] += 1
+    return render(
+        request,
+        'store/cart.html',
+        {'cart': cart}
+    )
+
+
+# ADD TO CART
+def add_to_cart(request, id):
+
+    cart = request.session.get('cart', {})
+
+    if str(id) in cart:
+        cart[str(id)] += 1
     else:
-        cart[str(pk)] = 1
+        cart[str(id)] = 1
 
     request.session['cart'] = cart
+
     return redirect('home')
-
-def cart(request):
-    cart = request.session.get('cart', {})
-    products = Product.objects.filter(id__in=cart.keys())
-
-    cart_items = []
-    total = 0
-
-    for product in products:
-        quantity = cart[str(product.id)]
-        subtotal = product.price * quantity
-        total += subtotal
-
-        cart_items.append({
-            'product': product,
-            'quantity': quantity,
-            'subtotal': subtotal
-        })
-
-    return render(request, 'store/cart.html', {
-        'cart_items': cart_items,
-        'total': total
-    })
